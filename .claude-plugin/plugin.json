@@ -1,0 +1,9 @@
+{
+  "name": "dev-teams",
+  "version": "1.0.0",
+  "description": "Multi-agent teams for the full software development lifecycle: conception, planning, building, reviewing, and testing.",
+  "author": {
+    "name": "Yong Sim"
+  },
+  "keywords": ["teams", "sdlc", "planning", "review", "testing", "development"]
+}
