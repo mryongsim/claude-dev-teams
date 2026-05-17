@@ -11,13 +11,18 @@ A Claude Code plugin with multi-agent teams for the full software development li
 | `/build-team` | tech lead → backend dev + frontend dev | Working code |
 | `/review-team` | code reviewer + security auditor + perf analyst | `REVIEW_REPORT.md` |
 | `/qa-team` | test strategist → test writer + QA engineer | `QA_REPORT.md` |
+| `/refactor` | analyst → refactorer + quality-checker | `REFACTOR_CHECKPOINT.md` (one chunk per iteration) |
 | `/sprint` | all of the above in one pass | `SPRINT_REPORT.md` |
 
 The typical flow through a project:
 
 ```
 /conceive → /blueprint → /sprint (or /build-team → /review-team → /qa-team)
+                                    ↓
+                            /refactor (iterate as needed)
 ```
+
+`/refactor` is iterative — run it as many times as you want to work through refactoring opportunities one safe chunk at a time.
 
 ---
 
@@ -140,6 +145,26 @@ Runs in two phases:
 2. **test-writer** implements automated tests + **qa-engineer** produces manual scenarios in parallel
 
 Runs the test suite and produces `QA_REPORT.md`.
+
+---
+
+### `/refactor` — Iterative Code Refactoring
+
+Use when code quality could improve—duplication, large files, consolidatable types.
+
+```
+/refactor
+```
+
+Runs iteratively (one chunk per invocation):
+1. **analyst** scans for opportunities, ranks by safety and impact
+2. **refactorer** executes the #1 (safest) chunk — extract functions, consolidate types, remove duplication
+3. **quality-checker** (if needed) diagnoses any build/test failures
+4. Build + tests verify nothing broke
+
+Each invocation produces `REFACTOR_CHECKPOINT.md` with before/after metrics. Run again for the next chunk.
+
+The analyst identifies 10 opportunities ranked from safest to riskiest, so you can work through them methodically without risk.
 
 ---
 
