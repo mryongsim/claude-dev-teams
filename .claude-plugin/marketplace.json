@@ -1,0 +1,15 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "dev-teams",
+  "description": "Multi-agent teams for the full software development lifecycle.",
+  "owner": { "name": "Yong Sim" },
+  "plugins": [
+    {
+      "name": "dev-teams",
+      "description": "Multi-agent teams for conception, planning, building, reviewing, and testing.",
+      "author": { "name": "Yong Sim" },
+      "category": "development",
+      "source": "./"
+    }
+  ]
+}
